@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Single-user lockdown: every document lives under users/{uid}/**, and only
+// the one hardcoded UID can touch it. There is no sign-up flow in the app,
+// so no other account can ever exist legitimately — but even if one did,
+// these rules would deny it everything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && uid == 'u9wlaPyULwSUUvAXTsribfFXnEh1';
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /{document=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}

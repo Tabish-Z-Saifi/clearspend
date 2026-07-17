@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0B0E14;
+  --color-surface: #151922;
+  --color-raised: #1B2130;
+  --color-line: #232838;
+  --color-accent: #14E1B0;
+  --color-pos: #22C55E;
+  --color-neg: #EF4444;
+  --color-warn: #F59E0B;
+  --color-ink: #F5F7FA;
+  --color-ink2: #9CA6B4;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  background-color: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* iOS Safari zooms into inputs with font-size < 16px; keep them at 16px. */
+input, select, textarea {
+  font-size: 16px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-sheet-up { animation: sheet-up 0.28s cubic-bezier(0.32, 0.72, 0.31, 1); }
+.animate-fade-in { animation: fade-in 0.2s ease; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
